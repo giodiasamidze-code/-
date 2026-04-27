@@ -1,0 +1,16 @@
+# Deploy: connect this repo at https://app.netlify.com → Add new site → Import from Git
+# Set site name to: guriagg  → live at https://guriagg.netlify.app
+# Netlify sets NETLIFY=true during build so Vite uses base "/" (see vite.config.js).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: all routes serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
