@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Noto Serif Georgian', 'Noto Serif', Georgia, serif;
+  --font-sans: 'Noto Sans Georgian', 'Noto Sans', system-ui, sans-serif;
+
+  --color-guria-deep: #0f3d4a;
+  --color-guria-sea: #1a5f6e;
+  --color-guria-forest: #2d6a4f;
+  --color-guria-meadow: #40916c;
+  --color-guria-sand: #e9c46a;
+  --color-guria-sunset: #f4a261;
+  --color-guria-citrus: #e76f51;
+  --color-guria-mist: #94d2bd;
+  --color-guria-cream: #fefae0;
+  --color-guria-night: #0a1f24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-guria-night);
+  color: var(--color-guria-cream);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100svh;
+  position: relative;
+}
+
+/* --- Live wallpaper (animated mesh background) --- */
+.live-wallpaper {
+  isolation: isolate;
+}
+
+.live-wallpaper__base {
+  background:
+    radial-gradient(
+      ellipse 120% 80% at 50% 100%,
+      color-mix(in srgb, var(--color-guria-deep) 92%, black) 0%,
+      var(--color-guria-night) 55%
+    ),
+    var(--color-guria-night);
+}
+
+.live-wallpaper__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.live-wallpaper__blob--1 {
+  width: min(85vw, 720px);
+  height: min(85vw, 720px);
+  left: -18%;
+  top: -12%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--color-guria-sea) 85%, transparent),
+    transparent 68%
+  );
+  animation: live-wall-blob-1 42s ease-in-out infinite;
+}
+
+.live-wallpaper__blob--2 {
+  width: min(95vw, 780px);
+  height: min(95vw, 780px);
+  right: -22%;
+  top: 8%;
+  background: radial-gradient(
+    circle at 60% 40%,
+    color-mix(in srgb, var(--color-guria-forest) 75%, transparent),
+    transparent 65%
+  );
+  animation: live-wall-blob-2 56s ease-in-out infinite;
+}
+
+.live-wallpaper__blob--3 {
+  width: min(70vw, 560px);
+  height: min(70vw, 560px);
+  left: 10%;
+  bottom: -8%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-guria-sunset) 55%, transparent),
+    transparent 70%
+  );
+  animation: live-wall-blob-3 48s ease-in-out infinite;
+  opacity: 0.28;
+}
+
+.live-wallpaper__blob--4 {
+  width: min(65vw, 520px);
+  height: min(65vw, 520px);
+  right: 5%;
+  bottom: 15%;
+  background: radial-gradient(
+    circle at 45% 55%,
+    color-mix(in srgb, var(--color-guria-mist) 50%, transparent),
+    transparent 72%
+  );
+  animation: live-wall-blob-4 51s ease-in-out infinite;
+  opacity: 0.32;
+}
+
+.live-wallpaper__grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@keyframes live-wall-blob-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(4%, -4%, 0) scale(0.96);
+  }
+}
+
+@keyframes live-wall-blob-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  40% {
+    transform: translate3d(-8%, 5%, 0) scale(1.12);
+  }
+  75% {
+    transform: translate3d(-3%, -6%, 0) scale(0.94);
+  }
+}
+
+@keyframes live-wall-blob-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10%, -10%, 0) scale(1.15);
+  }
+}
+
+@keyframes live-wall-blob-4 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(-12%, 4%, 0) scale(1.06);
+  }
+  80% {
+    transform: translate3d(5%, 8%, 0) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-wallpaper__blob {
+    animation: none !important;
+    opacity: 0.22;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-guria-sunset) 45%, transparent);
+  color: var(--color-guria-night);
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translate3d(-5%, 0, 0) scale(1.05);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(4%, -2%, 0) scale(1.08);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-5%, 0, 0) scale(1.05);
+    opacity: 0.35;
+  }
+}
+
+@keyframes wave-shimmer {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-fog {
+  animation: fog-drift 22s ease-in-out infinite;
+}
+
+.animate-fog-slow {
+  animation: fog-drift 32s ease-in-out infinite reverse;
+}
+
+.animate-wave-bg {
+  animation: wave-shimmer 28s linear infinite;
+}
+
+/* Georgian-inspired corner ornament for cards */
+.card-ornament {
+  background-image: radial-gradient(
+      circle at 0 0,
+      color-mix(in srgb, var(--color-guria-sand) 35%, transparent) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--color-guria-mist) 35%, transparent) 0 2px,
+      transparent 3px
+    );
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+
+.tooltip-bubble {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  transform: translateY(6px);
+}
+
+.group:hover .tooltip-bubble,
+.group:focus-within .tooltip-bubble {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover polish */
+.hover-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 40px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 1px color-mix(in srgb, var(--color-guria-mist) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+@keyframes card-shimmer {
+  0% {
+    transform: translateX(-30%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-14deg);
+  }
+}
+
+.animate-card-shimmer {
+  animation: card-shimmer 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-shimmer {
+    animation: none;
+  }
+}
